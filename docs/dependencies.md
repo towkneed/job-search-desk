@@ -1,5 +1,26 @@
 # Dependencies and updates
 
+## Installer modes
+
+Start with Git, Bash and [Node.js 24 with npm](https://nodejs.org/en/download). The script checks Node and npm before installing project dependencies. Run it from the repository root as your regular user. Stop the desk first. A repeat install replaces web/node_modules, rebuilds web/dist and leaves personal records alone.
+
+| Command | What it installs |
+| --- | --- |
+| `bash install-dependencies.sh` | Web packages from the npm lockfile, including the build tools |
+| `bash install-dependencies.sh files` | Dashboard plus the Python environment for documents and ID sync |
+| `bash install-dependencies.sh cpu` | Dashboard plus local speech recognition and the English CPU model |
+| `bash install-dependencies.sh gpu` | CPU setup plus a compatible NVIDIA runtime and model when available |
+
+On Ubuntu add `--ubuntu` after **files**, **cpu** or **gpu** to install system prerequisites through apt. Only this option invokes sudo. Review the package list before confirming. It includes Python, Tk, venv, XDG utilities and desktop-file-utils. Speech modes also add pulseaudio-utils. Supply an existing NVIDIA driver for GPU use. Check the setup output for CPU fallback.
+
+Desktop modes reuse `desktop/.venv`. Switching to a smaller mode leaves existing packages and downloaded models intact. The installer runs desktop tests but does not register a URL handler, launch a server or capture audio. Follow [desktop setup](../desktop/README.md) to register and launch the app.
+
+### Missing tsc
+
+The [TypeScript compiler](https://github.com/microsoft/TypeScript) is the `tsc` executable in the npm package `typescript`. Run `web/node_modules/.bin/tsc --version` from the repository root to check the installed copy. A bare `tsc` command can fail outside npm scripts even when the project is installed correctly.
+
+If Bash is unavailable, use `npm ci --include=dev --include=optional --bin-links=true` and `npm run build` inside `web/` for the same web installation. If npm fails, check the first error, registry access, write permissions and the Node version. Preserve the committed lockfile.
+
 ## Local dashboard
 
 Use Node.js 24 and npm. The local server uses Node HTTP and SQLite. The [package manifest](../web/package.json) pins direct dependencies and the [npm lockfile](../web/package-lock.json) records transitive versions and integrity values. Use npm ci including development dependencies. The launch scripts build the UI and use tsx to run the server.

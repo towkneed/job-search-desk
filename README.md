@@ -10,18 +10,25 @@ A recruiter calls about a role you applied for three weeks ago. Which résumé d
 
 ## Try it with fictional data
 
-Install Node.js 24 with npm and Git. From a terminal, run
+Install [Node.js 24 with npm](https://nodejs.org/en/download) and Git. From a Bash terminal, run
 
 ```sh
 git clone https://github.com/towkneed/job-search-desk.git
-cd job-search-desk/web
-npm ci
+cd job-search-desk
+bash install-dependencies.sh
+cd web
 npm run demo
 ```
 
 Type `http://127.0.0.1:4317` in your browser. Look for **Demo desk** in the sidebar. Try the priority queue, move a card in Pipeline, then open the technical panel in Lessons learned. Stopping the server with Ctrl+C discards the demo database. [Demo walkthrough and screenshot instructions](screenshots/README.md).
 
 For your own records, stop the demo and run `npm start` from `web/`. This creates a separate, persistent desk. Keep the terminal open. The local server is intended for one user on a trusted computer. Other users or processes on that machine can reach the loopback port. Do not expose it on a network.
+
+## Install or repair dependencies
+
+Run `bash install-dependencies.sh` in the repository root. The [installer](install-dependencies.sh) reinstalls locked web packages and builds the dashboard. This includes the local TypeScript compiler, even when npm normally skips development packages. No global compiler is needed. If you see `tsc: not found`, stop the server, run the installer, then restart.
+
+For optional Interview Notes dependencies, choose one of the [desktop modes](docs/dependencies.md#installer-modes). Run `bash install-dependencies.sh --help` for a summary. See [desktop setup](desktop/README.md) for launcher registration and audio checks.
 
 ## What you can do
 

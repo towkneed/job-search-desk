@@ -29,13 +29,12 @@ Review the upstream changelog and the impact on both clients before moving the p
 
 ## Run the checks
 
-Use Node 24 and Ubuntu with Python 3.12, venv and Tk. Run from the root. No speech model, recording device or cloud account is needed.
+Use Node 24 and Ubuntu with Python 3.12, venv, Tk and xdg-utils. Run from the root. No speech model, recording device or cloud account is needed.
 
 ```sh
-(cd web && npm ci && npm audit --audit-level=low && npm test && npm run build)
-python3 -m venv .venv
-.venv/bin/python -m pip install numpy==2.5.5
-(cd desktop && ../.venv/bin/python -m unittest -v)
+bash scripts/test-installer.sh
+bash install-dependencies.sh files
+(cd web && npm audit --audit-level=low && npm test)
 git diff --check
 ```
 

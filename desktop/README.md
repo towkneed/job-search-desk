@@ -1,6 +1,18 @@
 # Interview Notes on Ubuntu
 
-This companion handles local résumé history, English transcription, and interview ID selection. It is optional. Start the [dashboard](../README.md) first. Run the commands below from the repository root in a second terminal on a signed-in Ubuntu desktop.
+This companion handles local résumé history, English transcription, and interview ID selection. It is optional. Run the commands below from the repository root on a signed-in Ubuntu desktop. Start the [dashboard](../README.md) before syncing IDs.
+
+## With the dashboard
+
+Choose one command from the [installer modes](../docs/dependencies.md#installer-modes). For example, the following installs the dashboard and local file support on Ubuntu, then registers and launches Interview Notes. Run it before starting the dashboard or while the dashboard is stopped.
+
+```sh
+bash install-dependencies.sh files --ubuntu
+bash desktop/install.sh
+bash desktop/launch.sh
+```
+
+Replace `files` with `cpu` or `gpu` for speech. Run `bash desktop/check.sh` after speech setup. Omit `--ubuntu` when the system packages are already installed. If you already installed the dashboard and only want the companion, use one of the standalone paths below.
 
 ## Documents and ID sync only
 
@@ -9,9 +21,7 @@ Use an Ubuntu desktop with Python 3.12, Tk and a normal desktop application laun
 ```sh
 sudo apt install python3-venv python3-tk xdg-utils desktop-file-utils
 cd desktop
-python3 -m venv .venv
-.venv/bin/python -m pip install 'numpy==2.5.5'
-bash install.sh
+bash setup.sh files
 bash launch.sh
 ```
 

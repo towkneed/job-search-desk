@@ -6,14 +6,15 @@ Use this path for a personal desk without a ChatGPT subscription. Install Git an
 
 ```sh
 git clone https://github.com/towkneed/job-search-desk.git
-cd job-search-desk/web
-npm ci
+cd job-search-desk
+bash install-dependencies.sh
+cd web
 npm start
 ```
 
 Type `http://127.0.0.1:4317` directly into your browser. Opening the URL from an unrelated website can trigger the origin check. Confirm **My desk**. Save a fictional job, stop with Ctrl+C and run `npm start` again. Verify the job survived. You can close the test lead. To avoid leaving a test record, use a disposable OS account for this exercise.
 
-The personal database is `~/.local/share/job-search-desk/desk.sqlite`. Anyone able to use the port on the same computer can read it. Use a dedicated trusted machine or user environment. Do not bind to a public interface, forward the port, or put it behind a public tunnel. Keep a [backup](user-guide.md#7-back-up-and-restore) before updating the checkout. After updating, run `npm ci` again and restart. If an upgrade fails, restore the prior checkout, its dependencies and the matching backup.
+The personal database is `~/.local/share/job-search-desk/desk.sqlite`. Anyone able to use the port on the same computer can read it. Use a dedicated trusted machine or user environment. Do not bind to a public interface, forward the port, or put it behind a public tunnel. Keep a [backup](user-guide.md#7-back-up-and-restore) before updating the checkout. After updating, run `bash install-dependencies.sh` again from the repository root and restart. If an upgrade fails, restore the prior checkout, its dependencies and the matching backup.
 
 ## Optional private ChatGPT Site
 

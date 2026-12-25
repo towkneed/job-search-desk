@@ -13,21 +13,24 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '24'
-      - name: Build and test the web app
-        working-directory: web
+      - name: Test installer error handling
+        run: bash scripts/test-installer.sh
+      - name: Install with development packages normally omitted
+        env:
+          NODE_ENV: production
+          npm_config_omit: dev
+        run: bash install-dependencies.sh
+      - name: Test the web app
+        run: npm --prefix web test
+      - name: Verify a repeat install and desktop file support on Ubuntu
         run: |
-          npm ci
-          npm test
-          npm run build
-      - name: Prepare isolated test dependencies
+          bash install-dependencies.sh files --ubuntu <<< y
+          test ! -d "$HOME/.local/share/job-search-desk/interview-notes/models"
+          test ! -f "$HOME/.local/share/applications/jobdesk-notes-documents.desktop"
+      - name: Prepare browser tests
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends python3-tk python3-venv
           /usr/bin/python3 -m venv .venv
-          .venv/bin/python -m pip install numpy==2.5.5 playwright==1.56.0
-      - name: Test desktop logic without capture or a model
-        working-directory: desktop
-        run: ../.venv/bin/python -m unittest -v
+          .venv/bin/python -m pip install playwright==1.56.0
       - name: Exercise responsive layouts, keyboard navigation and review workflow
         run: .venv/bin/python scripts/browser_check.py
   audit:

@@ -10,8 +10,9 @@ Install Git, Node.js 24 and npm. In a terminal, check `node --version` and `npm 
 
 ```sh
 git clone https://github.com/towkneed/job-search-desk.git
-cd job-search-desk/web
-npm ci
+cd job-search-desk
+bash install-dependencies.sh
+cd web
 npm run demo
 ```
 
@@ -107,6 +108,7 @@ To restore, stop both apps, preserve a copy of the current folder, and restore t
 
 | Symptom | First check |
 | --- | --- |
+| tsc, vite or tsx missing | Check Node.js 24 and npm. Stop the server, return to the repository root and run `bash install-dependencies.sh`. See [dependency setup](dependencies.md#installer-modes). |
 | Browser cannot connect | Keep npm start running and use 127.0.0.1 port 4317. Stop any other demo first. |
 | A blank desk after restart | Look for My desk versus Demo desk. Verify the OS user and database location. |
 | File button does nothing | Rerun bash install.sh in desktop, check the browser permission, or use the recovery code in section 3. |
