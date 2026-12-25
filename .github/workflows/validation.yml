@@ -21,6 +21,8 @@ jobs:
           npm run build
       - name: Prepare isolated test dependencies
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-tk python3-venv
           /usr/bin/python3 -m venv .venv
           .venv/bin/python -m pip install numpy==2.5.5 playwright==1.56.0
       - name: Test desktop logic without capture or a model
