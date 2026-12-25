@@ -38,6 +38,8 @@ bash install-dependencies.sh files
 git diff --check
 ```
 
+After building, run `node web/tests/startup.mjs` with port 4317 free to verify both server modes using a temporary home. CI repeats startup on Node 22.22.1 and Node 24.
+
 Run the [browser exercise](screenshots/README.md) with the desk stopped. At 200% zoom repeat the job edit, move through every tab, save, reopen, and confirm focus is visible and fields are reachable. Test a second window editing the same job. The stale save should fail and leave the draft available. Repeat a document return with a different browser profile and check that it requires confirmation. Test live capture only in a permitted practice call.
 
 ## Propose a change

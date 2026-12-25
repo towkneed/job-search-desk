@@ -21,7 +21,9 @@ jobs:
           npm_config_omit: dev
         run: bash install-dependencies.sh
       - name: Test the web app
-        run: npm --prefix web test
+        run: |
+          npm --prefix web test
+          node web/tests/startup.mjs
       - name: Verify a repeat install and desktop file support on Ubuntu
         run: |
           bash install-dependencies.sh files --ubuntu <<< y
@@ -58,10 +60,8 @@ jobs:
         with:
           node-version: '22.22.1'
           package-manager-cache: false
-      - name: Check both server entry modes on Node 22.22.1
-        working-directory: web
+      - name: Install and test both server modes on Node 22.22.1
         run: |
-          npm ci --include=dev
-          npm run build
-          node tests/startup.mjs
-          npm test
+          bash install-dependencies.sh
+          node web/tests/startup.mjs
+          npm --prefix web test

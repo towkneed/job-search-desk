@@ -2,7 +2,7 @@
 
 ## Installer modes
 
-Start with Git, Bash and [Node.js 24 with npm](https://nodejs.org/en/download). The script checks Node and npm before installing project dependencies. Run it from the repository root as your regular user. Stop the desk first. A repeat install replaces web/node_modules, rebuilds web/dist and leaves personal records alone.
+Start with Git, Bash and [Node.js 24 with npm](https://nodejs.org/en/download). Node.js 22.22.1 and newer 22.x releases are also supported. The script checks Node and npm before installing project dependencies. Run it from the repository root as your regular user. Stop the desk first. A repeat install replaces web/node_modules, rebuilds web/dist and leaves personal records alone.
 
 | Command | What it installs |
 | --- | --- |
@@ -23,7 +23,7 @@ If Bash is unavailable, use `npm ci --include=dev --include=optional --bin-links
 
 ## Local dashboard
 
-Use Node.js 24 and npm. The local server uses Node HTTP and SQLite. The [package manifest](../web/package.json) pins direct dependencies and the [npm lockfile](../web/package-lock.json) records transitive versions and integrity values. Use npm ci including development dependencies. The launch scripts build the UI and use tsx to run the server.
+Use the Node.js versions listed above with npm. The local server uses Node HTTP and SQLite. The [package manifest](../web/package.json) pins direct dependencies and the [npm lockfile](../web/package-lock.json) records transitive versions and integrity values. Use npm ci including development dependencies. The launch scripts build the UI and use tsx to run the server.
 
 | Package | Why it is here |
 | --- | --- |

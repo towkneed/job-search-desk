@@ -10,7 +10,7 @@ A recruiter calls about a role you applied for three weeks ago. Which résumé d
 
 ## Try it with fictional data
 
-Install [Node.js 24 with npm](https://nodejs.org/en/download) and Git. From a Bash terminal, run
+Install [Node.js 24 with npm](https://nodejs.org/en/download) and Git. Node.js 22.22.1 or later in the 22.x series also works. From a Bash terminal, run
 
 ```sh
 git clone https://github.com/towkneed/job-search-desk.git
@@ -44,7 +44,7 @@ Install [Interview Notes](desktop/README.md) only if you need local files or tra
 
 | Use case | Requirement |
 | --- | --- |
-| Personal desk or demo on your PC | Node.js 24 and npm. No ChatGPT subscription. |
+| Personal desk or demo on your PC | Node.js 24 or 22.x from 22.22.1, with npm. No ChatGPT subscription. |
 | Local speech recognition | Ubuntu, Python, audio tools and downloaded Whisper model weights. No OpenAI API calls. |
 | Creating a private ChatGPT Site | Optional. OpenAI lists Plus, Pro, Business and Enterprise. Free and Go do not include Sites. Workspace controls may apply. |
 | Working with the desk from a ChatGPT conversation | Optional Site MCP integration. Requires configuration and permission to use the relevant tools. |

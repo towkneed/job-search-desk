@@ -10,7 +10,7 @@ Usage: bash install-dependencies.sh [web|files|cpu|gpu] [--ubuntu]
   cpu    Also install Interview Notes with the English CPU speech model.
   gpu    Also request NVIDIA libraries and the GPU model, with CPU fallback.
 
-Install Node.js 24 and npm first. Desktop modes require Ubuntu desktop tools.
+Use Node.js 24 or Node.js 22.22.1+ on the 22.x line, with npm. Desktop modes require Ubuntu desktop tools.
 Add --ubuntu after a desktop mode to install its system packages with sudo.
 Desktop registration remains a separate step. No server or recording starts.
 HELP
@@ -37,8 +37,11 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 [[ -f web/package.json && -f web/package-lock.json ]] || die 'Use a complete Job Search Desk checkout with its npm lockfile.'
 command -v node >/dev/null && command -v npm >/dev/null ||
   die 'Install Node.js 24 with npm from https://nodejs.org/en/download and reopen your terminal.'
-node -e 'process.exit(Number(process.versions.node.split(".")[0]) >= 24 ? 0 : 1)' ||
-  die "Found $(node --version). Install Node.js 24 or newer with npm."
+node -e '
+  const [major, minor, patch] = process.versions.node.split(".").map(Number);
+  const supported22 = major === 22 && (minor > 22 || (minor === 22 && patch >= 1));
+  process.exit(major >= 24 || supported22 ? 0 : 1);
+' || die "Found $(node --version). Use Node.js 24 or update Node.js 22 to at least 22.22.1."
 
 if [[ ${2-} == --ubuntu ]]; then
   grep -Eq '^ID="?ubuntu"?$' /etc/os-release || die 'Use --ubuntu only on Ubuntu.'

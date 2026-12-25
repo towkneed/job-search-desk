@@ -23,6 +23,6 @@ See [the defect report](ai-assisted-development.md) and [wire formats](api-refer
 
 ## Scope and recovery
 
-The local process serves compiled assets and the API on one loopback origin. It reads all jobs for a single user. This keeps search simple for a personal collection. Large transcripts increase transfer time. Keep long material in Interview Notes. The demo uses an independent in-memory database populated by [fictional fixtures](../examples/demo.ts).
+The local process serves compiled assets and the API on one loopback origin. It reads all jobs for a single user. This keeps search simple for a personal collection. Large transcripts increase transfer time. Keep long material in Interview Notes. The demo uses an independent in-memory database populated by [fictional fixtures](../examples/demo.mts).
 
 The optional Site adapter changes storage and requires a verified owner. The local server exposes no chat tools. See [deployment](private-deployment.md) for isolation checks and [backup and restore](user-guide.md#7-back-up-and-restore) before migrating data.

@@ -8,7 +8,7 @@ import { api } from '../server/api';
 import { allowed, host } from '../server/http';
 import { handleMcp } from '../sites/mcp';
 import { hosted } from '../sites/adapter';
-import { demoJobs } from '../../examples/demo';
+import { demoJobs } from '../../examples/demo.mts';
 const key = 'ab'.repeat(16);
 
 function req(path = '/api/desk', method = 'GET', body?: unknown) {

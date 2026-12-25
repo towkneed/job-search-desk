@@ -6,7 +6,7 @@ You can use the dashboard on its own. Add Interview Notes when you want local fi
 
 ## 1. Start the desk
 
-Install Git, Node.js 24 and npm. In a terminal, check `node --version` and `npm --version`. The instructions use a Linux shell. Run the following once.
+Install Git, Node.js 24 and npm. If you already use Node.js 22, version 22.22.1 or later on that line is supported. In a terminal, check `node --version` and `npm --version`. The instructions use a Linux shell. Run the following once.
 
 ```sh
 git clone https://github.com/towkneed/job-search-desk.git
@@ -108,7 +108,8 @@ To restore, stop both apps, preserve a copy of the current folder, and restore t
 
 | Symptom | First check |
 | --- | --- |
-| tsc, vite or tsx missing | Check Node.js 24 and npm. Stop the server, return to the repository root and run `bash install-dependencies.sh`. See [dependency setup](dependencies.md#installer-modes). |
+| Missing demoJobs export on Node 22 | From the repository root run `git pull --ff-only`, then `bash install-dependencies.sh`. Restart with `npm --prefix web run demo`. |
+| tsc, vite or tsx missing | Check Node.js and npm. Stop the server, return to the repository root and run `bash install-dependencies.sh`. See [dependency setup](dependencies.md#installer-modes). |
 | Browser cannot connect | Keep npm start running and use 127.0.0.1 port 4317. Stop any other demo first. |
 | A blank desk after restart | Look for My desk versus Demo desk. Verify the OS user and database location. |
 | File button does nothing | Rerun bash install.sh in desktop, check the browser permission, or use the recovery code in section 3. |

@@ -2,7 +2,7 @@
 
 ## One trusted computer
 
-Use this path for a personal desk without a ChatGPT subscription. Install Git and Node.js 24 with npm. Clone once, then start the server.
+Use this path for a personal desk without a ChatGPT subscription. Install Git and Node.js 24 with npm, or use your existing Node.js 22 installation if it is at least 22.22.1. Clone once, then start the server.
 
 ```sh
 git clone https://github.com/towkneed/job-search-desk.git
