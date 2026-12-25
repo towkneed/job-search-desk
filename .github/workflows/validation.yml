@@ -44,11 +44,3 @@ jobs:
       - name: Check all npm dependencies
         working-directory: web
         run: npm audit --audit-level=low
-      - name: Show a candidate patch for review in the disposable checkout
-        if: failure() && github.event_name == 'push'
-        working-directory: web
-        run: |
-          npm audit fix --package-lock-only --ignore-scripts --force --save-exact || true
-          echo "BEGIN-CANDIDATE"
-          git diff --no-color -- package.json package-lock.json
-          echo "END-CANDIDATE"

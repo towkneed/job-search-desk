@@ -24,6 +24,6 @@ The setup script does not lock all Python transitive packages, model revisions, 
 
 ## Development and licensing
 
-The browser exercise uses Playwright with Chrome or its matching Chromium download. CI uses pinned GitHub checkout and Node setup actions with read-only repository access. Test jobs need no personal data or secrets. The optional Site requires a compatible host, storage binding and identity service.
+The browser exercise uses Playwright with Chrome or its matching Chromium download. CI uses pinned GitHub checkout and Node setup actions with read-only repository access. Test jobs need no personal data or secrets. The separate npm audit job checks the entire lockfile, including development dependencies. Review advisory fixes and test any major version changes before merging. The optional Site requires a compatible host, storage binding and identity service.
 
 The [MIT license](../LICENSE) covers project code. Package, action, driver, font and model licenses remain with their publishers. Review the relevant distribution terms and retain required notices before shipping bundled third-party assets. This repository does not distribute speech weights or CUDA binaries.
