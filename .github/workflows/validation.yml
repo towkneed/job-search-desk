@@ -1,0 +1,30 @@
+name: Validate public edition
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  handoff:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Build and test the web app
+        working-directory: web
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - name: Prepare isolated test dependencies
+        run: |
+          /usr/bin/python3 -m venv .venv
+          .venv/bin/python -m pip install numpy==2.5.5 playwright==1.56.0
+      - name: Test desktop logic without capture or a model
+        working-directory: desktop
+        run: ../.venv/bin/python -m unittest -v
+      - name: Exercise responsive layouts, keyboard navigation and review workflow
+        run: .venv/bin/python scripts/browser_check.py

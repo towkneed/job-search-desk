@@ -1,0 +1,7 @@
+# Request review when the credit, check or ownership rules change.
+/README.md @towkneed
+/AUTHORS.md @towkneed
+/LICENSE @towkneed
+/docs/ai-assisted-development.md @towkneed
+/scripts/attribution.mjs @towkneed
+/.github/ @towkneed
